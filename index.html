@@ -1,22 +1,77 @@
-<!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Minijuego</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="">
-    </head>
-    <body>
-        <!--[if lt IE 7]>
-            <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p>
-        <![endif]-->
-        
-        <script src="" async defer></script>
-    </body>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Memoria Dulce – Gio’s Pastelería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <div class="hero__brand">
+                <div class="hero__logo" aria-hidden="true">Gio’s Pastelería</div>
+                <h1 class="hero__title">Juego de memoria dulce</h1>
+                <p class="hero__subtitle">Jugá, divertite y participá por premios dulces.</p>
+            </div>
+        </header>
+        <main class="main">
+            <section class="intro">
+                <p class="intro__description">Poné a prueba tu memoria, hacé todas las parejas y participá por premios dulces de Gio’s Pastelería.</p>
+                <button class="btn btn--primary" id="startGameBtn">Jugar ahora</button>
+                <p class="best-result" id="bestResult">Tu mejor partida está por comenzar ✨</p>
+            </section>
+            <section class="game" aria-label="Tablero del juego de memoria">
+                <div class="game__stats">
+                    <div class="stat">
+                        <span class="stat__label">Tiempo:</span>
+                        <span class="stat__value" id="timeCounter">00:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__label">Intentos:</span>
+                        <span class="stat__value" id="attemptCounter">0</span>
+                    </div>
+                </div>
+                <div class="memory-grid" id="memoryGrid" aria-live="polite"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="resultModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+        <div class="modal__overlay" id="modalOverlay"></div>
+        <div class="modal__dialog">
+            <div class="modal__header">
+                <h2 class="modal__title" id="modalTitle">¡Súper dulce tu memoria! 🍰</h2>
+                <button class="modal__close" id="closeModalBtn" aria-label="Cerrar">×</button>
+            </div>
+            <div class="modal__body">
+                <p class="modal__summary">Tiempo total: <strong id="finalTime">00:00</strong> · Intentos: <strong id="finalAttempts">0</strong></p>
+                <p class="modal__message" id="performanceMessage">¡Memoria repostera de otro nivel! 🤩</p>
+                <p class="modal__note">Completá tus datos y participá por una caja de mini cupcakes o un cupón de descuento.</p>
+                <form class="lead-form" id="leadForm" novalidate>
+                    <div class="form-field">
+                        <label for="nameInput">Nombre</label>
+                        <input type="text" id="nameInput" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-field">
+                        <label for="emailInput">Email</label>
+                        <input type="email" id="emailInput" name="email" autocomplete="email" required placeholder="tunombre@email.com">
+                    </div>
+                    <p class="form-feedback" id="formFeedback" role="status"></p>
+                    <button type="submit" class="btn btn--primary">Quiero participar</button>
+                    <!-- Ejemplo de integración futura con un servicio externo -->
+                    <!-- <form action="https://formspree.io/f/tu-id" method="POST"> -->
+                </form>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" id="playAgainBtn" type="button">Jugar de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
 </html>
